@@ -1,0 +1,12 @@
+﻿@model Coche
+
+<p>
+    <a asp-controller="Coches" asp-action="Index">Volver a la lista</a>
+</p>
+
+<div class="card" style="width: 18rem;">
+    <img src="@Model.Imagen" class="card-img-top" alt="@Model.Marca @Model.Modelo">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Marca @Model.Modelo</h5>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿@model List<Coche>
+
+<h2>Mis Coches Favoritos</h2>
+
+@if (Model != null)
+{
+    @foreach (Coche coche in Model)
+    {
+
+        <div class="card" style="width: 18rem;">
+            <img src="@coche.Imagen" class="card-img-top" alt="@coche.Marca @coche.Modelo">
+            <div class="card-body">
+                <h5 class="card-title">@coche.Marca @coche.Modelo</h5>
+                <a asp-controller="Coches" asp-action="DeleteFavorito" asp-route-id="@coche.IdCoche" class="btn btn-danger">Eliminar</a>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <h1 style="color:red">No tienes coches favoritos</h1>
+}

@@ -1,0 +1,28 @@
+﻿@model List<Coche>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Imagen</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Coche coche in Model)
+        {
+            <tr>
+                <td>@coche.IdCoche</td>
+                <td>@coche.Marca</td>
+                <td>@coche.Modelo</td>
+                <td><img src="@coche.Imagen" alt="@coche.Marca @coche.Modelo" width="100" /></td>
+                <td>
+                    <a asp-controller="Coches" asp-action="Details" asp-route-id="@coche.IdCoche" class="btn btn-primary">Detalles</a>
+                    <a asp-controller="Coches" asp-action="SeleccionarFavorito" asp-route-id="@coche.IdCoche" class="btn btn-success">Favoritos</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
